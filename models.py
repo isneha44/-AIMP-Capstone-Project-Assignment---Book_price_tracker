@@ -67,3 +67,23 @@ class Inventory:
         if found == False:
 
             print("Book not found.")
+
+
+    def update_book(self, book_number, title, price, availability):
+
+     index = book_number - 1
+
+    if index >= 0 and index < len(self.books):
+
+        book = self.books[index]
+
+        book.title = title
+        book.price = price
+        book.availability = availability
+
+        print("Book updated successfully!")
+
+    else:
+
+        print("Invalid book number.")
+
