@@ -53,6 +53,8 @@ class Inventory:
 
         self.books = [] # books = [] -> To create an empty list that stores Book objects.
 
+    def __len__(self):
+         return len(self.books)
 
     # inventory = Inventory()
 
@@ -68,9 +70,12 @@ class Inventory:
             print("Book added successfully!")
 
 
+    
+
     def view_books(self):
 
-        if len(self.books) == 0:
+        #if len(self.books) == 0:
+        if len(self) == 0:
 
             print("No books available.")
 
@@ -82,7 +87,7 @@ class Inventory:
                 #book.display_book()
                 print(book)
                 print("------------------")
-
+   
 
     def search_book(self, keyword):
 

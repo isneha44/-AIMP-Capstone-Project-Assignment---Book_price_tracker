@@ -32,6 +32,7 @@ while True:
        print("\n========== ALL BOOKS ==========")
        
        inventory.view_books()
+       print(f"Total books in inventory: {len(inventory)}")
        
 
     elif choice == "2":
