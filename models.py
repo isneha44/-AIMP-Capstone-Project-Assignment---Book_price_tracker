@@ -38,7 +38,7 @@ class Book:
     #     print(f"Availability: {self.availability}")
 
 # Used Magic Method Instead Of display_book()
-    def __str__(self): #  __str__ => Using Magic Method  __str__
+    def __str__(self): #  __str__ -> Using Magic Method  __str__ => to display a book as a readable string.
      return (f"Title: {self.title}\n" f"Price: GBP {self.price:.2f}\n" f"Availability: {self.availability}")
 
 
@@ -53,7 +53,7 @@ class Inventory:
 
         self.books = [] # books = [] -> To create an empty list that stores Book objects.
 
-    def __len__(self):
+    def __len__(self):  # __len__() -> to find the number of books in the inventory.
          return len(self.books)
 
     # inventory = Inventory()
@@ -85,7 +85,7 @@ class Inventory:
 
                 print(f"Book Number: {index}")
                 #book.display_book()
-                print(book)
+                print(book) # display the Book List for view
                 print("------------------")
    
 
@@ -97,7 +97,7 @@ class Inventory:
 
             if keyword.lower() in book.title.lower(): # .lower() -> To make searching case-insensitive.
 
-                book.display_book()
+                print(book) # Search A Book Results
                 found = True
 
         if found == False:
