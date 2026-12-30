@@ -1,9 +1,14 @@
 #Book Price Tracker
 
+from models import Book, Inventory
+
+
+inventory = Inventory()
+
 def show_menu():
  print("\n=============Book Price Tracker==================")
  print("1. View all books")
- print("2. Scrape books from website (2 pages)")
+ print("2. Scrape books from website")
  print("3. Search a book")
  print("4. Add a book")
  print("5. Update a book")
@@ -13,42 +18,80 @@ def show_menu():
  print("9. Save data")
  print("0. Exit")
 
+
 while True:
- 
- show_menu()
 
- choice = input("Enter Your Choice: ")
+    show_menu()
 
- if choice == "1":
-        print("Viewing books...")
+    choice = input("Enter your choice: ")
 
- elif choice == "2":
+
+    if choice == "1":
+
+       print("\n========== ALL BOOKS ==========")
+       
+       inventory.view_books()
+       
+
+    elif choice == "2":
         print("Scraping books...")
 
- elif choice == "3":
-        print("Searching book...")
+        
 
- elif choice == "4":
-        print("Adding book...")
+    elif choice == "3":
 
- elif choice == "5":
+        keyword = input("Enter book title to search: ")
+
+        inventory.search_book(keyword)
+
+
+    elif choice == "4":
+
+        print("\n========== ADD NEW BOOK ==========")
+
+        title = input("Enter book title: ")
+
+        price = float(input("Enter book price in GBP: "))
+
+        availability = input("Enter availability: ")
+
+        book = Book(title, price, availability)
+
+        inventory.add_book(book)
+
+
+    elif choice == "5":
+
         print("Updating book...")
 
- elif choice == "6":
+
+    elif choice == "6":
+
         print("Deleting book...")
 
- elif choice == "7":
+
+    elif choice == "7":
+
         print("Converting currency...")
 
- elif choice == "8":
+
+    elif choice == "8":
+
         print("Exporting report...")
 
- elif choice == "9":
+
+    elif choice == "9":
+
         print("Saving data...")
 
- elif choice == "0":
+
+    elif choice == "0":
+
         print("Thank you for using Book Price Tracker!")
+
         break
 
- else:
+
+    else:
+
         print("Invalid choice. Please try again.")
