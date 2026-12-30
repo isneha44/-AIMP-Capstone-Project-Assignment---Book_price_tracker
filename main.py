@@ -3,7 +3,8 @@
 from models import Book, Inventory
 
 
-inventory = Inventory()
+inventory = Inventory() # To same inventory and its books remain available when the menu repeats.
+
 
 def show_menu():
  print("\n=============Book Price Tracker==================")
@@ -62,12 +63,27 @@ while True:
 
     elif choice == "5":
 
-        print("Updating book...")
+     inventory.view_books()
+
+     book_number = int(input("Enter book number to update: "))
+
+     title = input("Enter new book title: ")
+
+     price = float(input("Enter new price in GBP: "))
+
+     availability = input("Enter new availability: ")
+
+     inventory.update_book(book_number, title, price, availability)
 
 
     elif choice == "6":
 
-        print("Deleting book...")
+     inventory.view_books()
+
+     book_number = int(input("Enter book number to delete: "))
+
+     inventory.delete_book(book_number)
+
 
 
     elif choice == "7":

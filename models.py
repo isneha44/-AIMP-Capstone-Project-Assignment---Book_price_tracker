@@ -1,10 +1,34 @@
+class InvalidPriceError(Exception):
+  pass # so No_One can add invalid prices like ->  ex :- -(negative) AND (InvalidPriceError) > is our own exception class,(Exception) > is Python's built-in base exception class,(pass) > means we don't need to add any extra code inside the class yet.
+  
 class Book:
 
-    def __init__(self, title, price, availability):
+
+    def __init__(self, title, price, availability): # __init__ ( constructor) -> that catch objects values
+
 
         self.title = title
         self.price = price
         self.availability = availability
+
+
+    @property    # @property -> is allows us to access a method like an ordinary attribute while it Encapsulated.
+    def price(self):
+
+        return self.__price
+
+
+    @price.setter
+    def price(self, value):
+
+        value = float(value)
+
+        if value < 0:
+
+            raise InvalidPriceError("Price cannot be negative.")
+
+        self.__price = value
+
 
 
     def display_book(self):
@@ -22,7 +46,7 @@ class Inventory:
 
     def __init__(self):
 
-        self.books = []
+        self.books = [] # books = [] -> To create an empty list that stores Book objects.
 
 
     # inventory = Inventory()
@@ -47,7 +71,7 @@ class Inventory:
 
         else:
 
-            for index, book in  enumerate (self.books,start=1):
+            for index, book in  enumerate (self.books,start=1): # enumerate() => (index) > represents the book number,(book)  > represents the actual Book object, (start=1) > tells Python to start numbering from 1.
 
                 print(f"Book Number: {index}")
                 book.display_book()
@@ -60,7 +84,7 @@ class Inventory:
 
         for book in self.books:
 
-            if keyword.lower() in book.title.lower():
+            if keyword.lower() in book.title.lower(): # .lower() -> To make searching case-insensitive.
 
                 book.display_book()
                 found = True
@@ -72,7 +96,7 @@ class Inventory:
 
     def update_book(self, book_number,title, price, availability):
 
-     index = book_number - 1
+     index = book_number - 1 # defining to start from book_number 1 -> Because users normally see book numbers starting at 1, but Python lists start at index 0.
 
      if index >= 0 and index < len(self.books):
 
