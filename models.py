@@ -88,3 +88,19 @@ class Inventory:
 
         print("Invalid book number.")
 
+
+    def delete_book(self, book_number):
+
+     index = book_number - 1
+
+     if index >= 0 and index < len(self.books):
+
+        deleted_book = self.books.pop(index)
+
+        print(f"{deleted_book.title} deleted successfully!")
+
+     else:
+
+        print("Invalid book number.")
+
+
