@@ -1,6 +1,6 @@
 #Book Price Tracker
 
-from models import Book, Inventory
+from models import Book, Inventory,InvalidPriceError
 
 
 inventory = Inventory() # To same inventory and its books remain available when the menu repeats.
@@ -50,15 +50,34 @@ while True:
 
         print("\n========== ADD NEW BOOK ==========")
 
-        title = input("Enter book title: ")
+        try:
 
-        price = float(input("Enter book price in GBP: "))
+         title = input("Enter book title: ").strip() # .strip() =>	Removes spaces at the beginning and end.
+ 
+         if not title or not any(char.isalpha() for char in title):  # char.isalpha() => Checks whether a character is a letter.
 
-        availability = input("Enter availability: ")
+           raise ValueError("Book title must contain letters.")
 
-        book = Book(title, price, availability)
+         
+         price = float(input("Enter book price in GBP: "))
 
-        inventory.add_book(book)
+         
+         availability = input("Enter availability: ").strip()
+         if not availability or not any(char.isalpha() for char in availability):
+            raise ValueError("Availability must contain text.")
+
+
+         book = Book(title, price, availability)
+
+         inventory.add_book(book)
+    
+        except InvalidPriceError as e:
+
+         print("Invalid Price:", e)
+
+        except ValueError as e:
+         print("Invalid Input:", e)
+
 
 
     elif choice == "5":
