@@ -31,11 +31,16 @@ class Book:
 
 
 
-    def display_book(self):
+    # def display_book(self):
 
-        print(f"Title: {self.title}")
-        print(f"Price: GBP {self.price:.2f}")
-        print(f"Availability: {self.availability}")
+    #     print(f"Title: {self.title}")
+    #     print(f"Price: GBP {self.price:.2f}")
+    #     print(f"Availability: {self.availability}")
+
+# Used Magic Method Instead Of display_book()
+    def __str__(self): #  __str__ => Using Magic Method  __str__
+     return (f"Title: {self.title}\n" f"Price: GBP {self.price:.2f}\n" f"Availability: {self.availability}")
+
 
 
     
@@ -74,7 +79,8 @@ class Inventory:
             for index, book in  enumerate (self.books,start=1): # enumerate() => (index) > represents the book number,(book)  > represents the actual Book object, (start=1) > tells Python to start numbering from 1.
 
                 print(f"Book Number: {index}")
-                book.display_book()
+                #book.display_book()
+                print(book)
                 print("------------------")
 
 
