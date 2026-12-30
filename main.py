@@ -82,19 +82,38 @@ while True:
 
     elif choice == "5":
 
-     inventory.view_books()
+        print("\n========== UPDATE BOOK ==========")
 
-     book_number = int(input("Enter book number to update: "))
+        try:
 
-     title = input("Enter new book title: ")
+         inventory.view_books()
 
-     price = float(input("Enter new price in GBP: "))
+         book_number = int(input("Enter book number to update: "))
 
-     availability = input("Enter new availability: ")
+         title = input("Enter new book title: ").strip()
 
-     inventory.update_book(book_number, title, price, availability)
+         if not title or not any(char.isalpha() for char in title):
+                raise ValueError("Book title must contain letters.")
 
 
+         price = float(input("Enter new price in GBP: "))
+
+         availability = input("Enter new availability: ").strip()
+
+         if not availability or not any(char.isalpha() for char in availability):
+               raise ValueError("Availability must contain text.")
+
+
+         inventory.update_book(book_number, title, price, availability)
+
+        except InvalidPriceError as e:
+            print("Invalid Price:", e)
+
+        except ValueError as e:
+            print("Invalid Input:", e)
+
+     
+     
     elif choice == "6":
 
      inventory.view_books()
