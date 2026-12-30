@@ -47,8 +47,9 @@ class Inventory:
 
         else:
 
-            for book in self.books:
+            for index, book in  enumerate (self.books,start=1):
 
+                print(f"Book Number: {index}")
                 book.display_book()
                 print("------------------")
 
